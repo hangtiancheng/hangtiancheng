@@ -26,13 +26,13 @@ docker compose exec ubuntu24 bash
 Plain `docker compose up -d --wait` starts MySQL, Redis, MongoDB, PostgreSQL
 and Nginx. Start the other services by naming them or enabling a profile.
 
-| Profile | Services |
-| ------- | -------- |
-| `tracing` | Langfuse, ClickHouse and MinIO |
-| `vector` | Milvus, etcd and MinIO |
-| `messaging` | Kafka |
-| `monitoring` | Prometheus and Grafana |
-| `tools` | Ubuntu 22.04 and Ubuntu 24.04 |
+| Profile      | Services                       |
+| ------------ | ------------------------------ |
+| `tracing`    | Langfuse, ClickHouse and MinIO |
+| `vector`     | Milvus, etcd and MinIO         |
+| `messaging`  | Kafka                          |
+| `monitoring` | Prometheus and Grafana         |
+| `tools`      | Ubuntu 22.04 and Ubuntu 24.04  |
 
 Both Ubuntu services mount `~/github` at `/root/github` and `~/Downloads` at
 `/root/Downloads`. These host directories must exist and are writable from Ubuntu.
