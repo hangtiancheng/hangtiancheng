@@ -6,6 +6,7 @@ x-images:
   nginx: &nginx-image nginx:1.31.6-alpine-slim
   ubuntu: &ubuntu22-image ubuntu:22.04
   ubuntu24: &ubuntu24-image ubuntu:24.04
+  nix: &nix-image nixos/nix:2.36.0@sha256:746280551ddc1c72177d1a597c05eacac86dfaa18d5d649bf86411278bcd5470
   minio: &minio-image cgr.dev/chainguard/minio:latest@sha256:a05a4497e8dce3cb7a7a1bf1872ba5d30ea988f1e8c22c9e0920503761c4b5f1
   mc: &mc-image cgr.dev/chainguard/minio-client:latest@sha256:487ea889cfb126aeb8d51405dd8d2f8426da33734a8369338814c4eebe0179e6
   langfuse-web: &langfuse-web-image docker.langfuse.com/langfuse/langfuse:4@sha256:3ab2b36e54c5b6d424db43b3365689e8c2ef46f309dbb6a07c869213ef15a6d8
@@ -535,3 +536,20 @@ services:
       - ./volumes/ubuntu24/workspace:/workspace
       - *ubuntu-github
       - *ubuntu-downloads
+
+  nix:
+    <<: *service
+    profiles: [tools]
+    image: *nix-image
+    stdin_open: true
+    tty: true
+    working_dir: /workspace
+    environment:
+      NIX_CONFIG: |
+        extra-experimental-features = nix-command flakes
+        auto-optimise-store = true
+        keep-build-log = false
+        min-free = 4G
+        max-free = 8G
+    volumes:
+      - ./volumes/nix/workspace:/workspace

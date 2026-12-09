@@ -21,18 +21,20 @@ docker compose up -d --wait mongo postgres kafka
 docker compose up -d ubuntu22 ubuntu24
 docker compose exec ubuntu22 bash
 docker compose exec ubuntu24 bash
+docker compose up -d nix
+docker compose exec nix bash
 ```
 
 Plain `docker compose up -d --wait` starts MySQL, Redis, MongoDB, PostgreSQL
 and Nginx. Start the other services by naming them or enabling a profile.
 
-| Profile      | Services                       |
-| ------------ | ------------------------------ |
-| `tracing`    | Langfuse, ClickHouse and MinIO |
-| `vector`     | Milvus, etcd and MinIO         |
-| `messaging`  | Kafka                          |
-| `monitoring` | Prometheus and Grafana         |
-| `tools`      | Ubuntu 22.04 and Ubuntu 24.04  |
+| Profile      | Services                           |
+| ------------ | ---------------------------------- |
+| `tracing`    | Langfuse, ClickHouse and MinIO     |
+| `vector`     | Milvus, etcd and MinIO             |
+| `messaging`  | Kafka                              |
+| `monitoring` | Prometheus and Grafana             |
+| `tools`      | Ubuntu 22.04, Ubuntu 24.04 and Nix |
 
 Both Ubuntu services mount `~/github` at `/root/github` and `~/Downloads` at
 `/root/Downloads`. These host directories must exist and are writable from Ubuntu.
@@ -70,6 +72,22 @@ and are unaffected by the containers' network configuration.
 Re-add `http_proxy`/`https_proxy` (and the uppercase variants) to a service if
 that container should use an explicit proxy instead.
 
+## Nix
+
+Use `docker compose exec nix nix --version` to check the running service or
+`docker compose run --rm --no-deps nix` for a disposable shell. Flakes and the
+`nix` command are enabled. Files in `/workspace` are stored in `volumes/nix/workspace`.
+
+The image supplies the base store. New packages stay in the container's writable
+layer across stops and starts. Removing or recreating the container discards downloaded
+packages and container-local profiles. A disposable shell removes its writable layer
+on exit. Keeping `/nix` in the container avoids copying the bundled store into a volume.
+
+Nix deduplicates new store files and skips saving local build logs. During builds,
+when free space on the store filesystem falls below 4 GiB, Nix collects unused paths
+until 8 GiB is free or it runs out of eligible paths. To collect unused store paths
+in the running service, use `docker compose exec nix nix store gc`.
+
 ## Images and storage
 
 Versions checked on 2026-10-06. Fixed release tags keep database major versions
@@ -93,6 +111,7 @@ predictable; mutable release channels are pinned to the manifests tested locally
 | Grafana                | `grafana/grafana:13.2.3`                                | `volumes/grafana/data`                                                | 3000            |
 | Ubuntu 22 (`ubuntu22`) | `ubuntu:22.04`                                          | `volumes/ubuntu22/workspace`                                          | None            |
 | Ubuntu 24 (`ubuntu24`) | `ubuntu:24.04`                                          | `volumes/ubuntu24/workspace`                                          | None            |
+| Nix                    | `nixos/nix:2.36.0`, digest pinned                       | `volumes/nix/workspace`                                               | None            |
 
 The PostgreSQL mount targets `/var/lib/postgresql`, as required by the PostgreSQL
 18+ image layout. Old database directories are not migrated. MinIO initializes the
