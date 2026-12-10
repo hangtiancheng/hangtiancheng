@@ -1,5 +1,6 @@
 {
   "packageManager": "pnpm@12.10.1",
+  "type": "module",
   "scripts": {
     "git:config": "git config user.name hangtiancheng && git config user.email '161043261@qq.com'",
     "git:commit": "git add -A && git commit -m 'feat: Introduce new features'",
@@ -7,6 +8,7 @@
     "format": "prettier -w ./ --experimental-cli"
   },
   "devDependencies": {
-    "prettier": "^3.10.2"
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1"
   }
 }
