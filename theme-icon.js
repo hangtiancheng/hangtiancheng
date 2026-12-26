@@ -1,12 +1,13 @@
+// @ts-check
 (() => {
   "use strict";
 
   const root = document.documentElement;
-  const lightLinks = document.querySelectorAll(
-    'link[rel~="icon"][href*="h-mark"]',
+  const lightLinks = /** @type {NodeListOf<HTMLLinkElement>} */ (
+    document.querySelectorAll('link[rel~="icon"][href*="h-mark"]')
   );
-  const darkLinks = document.querySelectorAll(
-    'link[rel~="icon"][href*="h-icon"]',
+  const darkLinks = /** @type {NodeListOf<HTMLLinkElement>} */ (
+    document.querySelectorAll('link[rel~="icon"][href*="h-icon"]')
   );
   if (!lightLinks.length && !darkLinks.length) return;
 
@@ -16,6 +17,7 @@
   const storageKey = script?.getAttribute("data-theme-key");
   const media = window.matchMedia("(prefers-color-scheme: dark)");
 
+  /** @returns {"dark" | "light" | null} */
   function storedTheme() {
     if (!storageKey) return null;
     let raw;
@@ -35,6 +37,7 @@
     }
   }
 
+  /** @returns {"dark" | "light"} */
   function resolve() {
     const dataTheme = root.dataset.theme;
     if (dataTheme === "dark" || dataTheme === "light") return dataTheme;
@@ -49,6 +52,7 @@
     return storedTheme() ?? (media.matches ? "dark" : "light");
   }
 
+  /** @returns {void} */
   function apply() {
     const dark = resolve() === "dark";
     for (const link of lightLinks) link.media = dark ? "not all" : "all";
