@@ -1,0 +1,62 @@
+# Use a distinct Compose project. Data disappears on container stop.
+x-memory: &memory
+  type: tmpfs
+  tmpfs:
+    size: 512m
+    mode: 01777
+
+services:
+  mysql:
+    volumes:
+      - <<: *memory
+        target: /var/lib/mysql
+  redis:
+    volumes:
+      - <<: *memory
+        target: /data
+  mongo:
+    volumes:
+      - <<: *memory
+        target: /data/db
+      - <<: *memory
+        target: /data/configdb
+  postgres:
+    volumes:
+      - <<: *memory
+        target: /var/lib/postgresql
+  minio:
+    volumes:
+      - <<: *memory
+        target: /data
+  clickhouse:
+    volumes:
+      - <<: *memory
+        target: /var/lib/clickhouse
+  etcd:
+    volumes:
+      - <<: *memory
+        target: /etcd
+  milvus-volume-init:
+    volumes:
+      - <<: *memory
+        target: /var/lib/milvus
+  milvus:
+    volumes:
+      - <<: *memory
+        target: /var/lib/milvus
+  kafka:
+    volumes:
+      - <<: *memory
+        target: /var/lib/kafka/data
+      - <<: *memory
+        target: /etc/kafka/secrets
+      - <<: *memory
+        target: /mnt/shared/config
+  prometheus:
+    volumes:
+      - <<: *memory
+        target: /prometheus
+  grafana:
+    volumes:
+      - <<: *memory
+        target: /var/lib/grafana

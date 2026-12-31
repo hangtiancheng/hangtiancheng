@@ -1,0 +1,93 @@
+{
+  "name": "hangtiancheng",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub language statistics and on-demand local Docker services",
+  "license": "MIT",
+  "author": "hangtiancheng",
+  "homepage": "https://hangtiancheng.github.io/hangtiancheng/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hangtiancheng/hangtiancheng.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hangtiancheng/hangtiancheng/issues"
+  },
+  "keywords": [
+    "github",
+    "language-statistics",
+    "docker-compose",
+    "tailwindcss",
+    "webpack",
+    "react",
+    "shadcn"
+  ],
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=12"
+  },
+  "packageManager": "pnpm@12.31.0",
+  "type": "module",
+  "scripts": {
+    "dev": "webpack serve --config config/webpack.ts --mode development",
+    "start": "pnpm dev",
+    "build": "webpack --config config/webpack.ts --mode production",
+    "bundle": "pnpm build",
+    "preview": "node scripts/serve.ts",
+    "format": "prettier -w . --experimental-cli",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -p .",
+    "lint": "pnpm typecheck && pnpm format:check",
+    "test:unit": "node --test tests/stats.test.ts",
+    "test:web": "node --test tests/web.test.ts",
+    "test": "pnpm test:unit && pnpm build && pnpm test:web && pnpm docker:check",
+    "check": "pnpm lint && pnpm test",
+    "env:init": "node scripts/init-env.ts",
+    "docker:check": "node --test tests/docker.test.ts",
+    "docker:usage": "docker system df",
+    "docker:up": "docker compose up -d --wait",
+    "docker:ps": "docker compose --profile '*' ps -a",
+    "docker:logs": "docker compose --profile '*' logs --tail 100 -f",
+    "docker:stop": "docker compose --profile '*' stop",
+    "docker:down": "docker compose --profile '*' down",
+    "docker:tmp": "docker compose -p hangtiancheng-tmp -f docker-compose.yml -f docker/ephemeral.yml",
+    "docker:tmp:up": "pnpm docker:tmp up -d --wait",
+    "docker:tmp:down": "pnpm docker:tmp --profile '*' down -v"
+  },
+  "devDependencies": {
+    "@swc/core": "^1.16.32",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "html-webpack-plugin": "^5.6.8",
+    "playwright-core": "^1.66.1",
+    "postcss": "^8.5.35",
+    "postcss-loader": "^8.2.2",
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "shadcn": "^4.24.1",
+    "swc-loader": "^0.2.7",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "webpack": "^5.114.4",
+    "webpack-cli": "^8.0.0",
+    "webpack-dev-server": "^6.4.1"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@tanstack/react-query": "^5.108.10",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "jotai": "^3.1.1",
+    "lucide-react": "^1.96.0",
+    "mobx": "^7.1.9",
+    "mobx-react-lite": "^5.1.4",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-is": "^19.3.1",
+    "recharts": "^3.11.3",
+    "tailwind-merge": "^3.7.3"
+  }
+}

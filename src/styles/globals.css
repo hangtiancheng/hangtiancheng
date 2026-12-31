@@ -1,0 +1,33 @@
+@import "tailwindcss" source("../");
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --font-sans:
+    "Sarasa Gothic SC", "PingFang SC", "Microsoft YaHei", "SF Mono", Menlo,
+    "Cascadia Code", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    "SF Mono", Menlo, "Cascadia Code", "Sarasa Gothic SC", "PingFang SC",
+    "Microsoft YaHei", monospace;
+  --font-display: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --color-background: light-dark(#f6f9f7, #101614);
+  --color-foreground: light-dark(#1d3028, #e3eee8);
+  --color-card: light-dark(white, #17201c);
+  --color-card-foreground: var(--color-foreground);
+  --color-popover: var(--color-card);
+  --color-popover-foreground: var(--color-foreground);
+  --color-muted: light-dark(#edf3f0, #222f29);
+  --color-muted-foreground: light-dark(#51675c, #a2b9ad);
+  --color-primary: light-dark(#087348, #72dca9);
+  --color-accent: light-dark(#ddf6ea, #183c2d);
+  --color-accent-strong: light-dark(#c8efd9, #204c38);
+  --color-secondary: var(--color-muted);
+  --color-secondary-foreground: var(--color-foreground);
+  --color-border: light-dark(#dce7e0, #2d4037);
+  --color-input: light-dark(#b8cdc1, #496456);
+  --color-vue: #42b883;
+  --color-ring: var(--color-vue);
+  --color-destructive: light-dark(var(--color-red-700), var(--color-red-400));
+}
